@@ -13,6 +13,10 @@ val Java25 = JavaSpec.temurin("25")
 
 // The first version builds published artifacts. Kyo requires JDK 25; JDK 17 verifies all other JVM modules.
 ThisBuild / githubWorkflowJavaVersions := Seq(Java25, Java17)
+ThisBuild / githubWorkflowOSes := Seq("ubuntu-24.04")
+ThisBuild / githubWorkflowAddedJobs ~= (_.map { job =>
+  if (job.id == "dependency-submission") job.withOses(List("ubuntu-24.04")) else job
+})
 ThisBuild / githubWorkflowBuildMatrixAdditions ~= { matrix =>
   matrix.updated("project", matrix("project") :+ "jdk17JVM")
 }
